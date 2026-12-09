@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventEase</title>
+    <link rel="stylesheet" href="css/index.css">
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+    <mid>
+     <div class="home">
+        <h1>Welcome to EventEase</h1>
+        <p><b>organise.invite.Enjoy</b></p>
+        <div class="btn">
+            <button id="register">register</button>
+            <button id="login">login</button>
+        </div>
+     </div>
+     </mid>
+
+     <script>
+        const rg_btn=document.getElementById('register');
+        rg_btn.addEventListener("click",async()=>{
+                window.location.href="/register" 
+        })
+    </script>
+</body>
+</html>

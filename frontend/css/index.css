@@ -1,0 +1,57 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    width: 100%;
+}
+
+mid {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.home {
+    height: 400px;
+    width: 30%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.home h1 {
+    color: blue;
+}
+
+.home p {
+    font-weight: 700;
+}
+
+.btn {
+    margin-top: 10px;
+    width: 40%;
+    height: 30px;
+}
+
+#register {
+    margin-right:70px;
+    height: 100%;
+    width: 50px;
+    background-color: blue;
+    color: white;
+    border: 2px solid #a8a8ea;
+    border-radius: 5px;
+}
+
+#login {
+    height: 100%;
+    width: 50px;
+    border: 2px solid #a8a8ea;
+    border-radius: 5px;
+}
