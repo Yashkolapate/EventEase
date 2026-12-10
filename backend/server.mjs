@@ -15,6 +15,10 @@ app.get('/register',(req,res)=>{
     res.status(200).sendFile(path.join(__dirname,"../frontend/registration.html"))
 })
 
+app.get('/login',(req,res)=>{
+     res.status(200).sendFile(path.join(__dirname,"../frontend/login.html"))
+})
+
 app.listen(3000,()=>{
     console.log("app is running on http://localhost:3000")
 });

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/registration.css">
+</head>
+<body>
+    <h1 style="height: 100px;width: 100%;display: flex;justify-content: center;align-items: center;">Login Now</h1>
+    <reg-sec>
+        <div class="reg-box">
+            <div class="reg-btn">
+                <button id="user-btn">User</button>
+                <button id="organiser-btn">Organiser</button>
+            </div>
+            <div class="ureg-form">
+                <uform id="uform">
+                <form id="form1" name="user-form">
+                     <input type="email" name="uemail" id="usermail" placeholder="Enter user Email id">
+                     <input type="password" name="upass" id="userpass" placeholder="Enter password">
+                     <input type="button" id="usubmit-btn" value="login">
+                </form>
+                </uform>
+                <oform id="oform" class="hidden">
+                 <form id="form2" name="org-form">
+                     <input type="email" name="oemail" id="orgmail" placeholder="Enter organiser Email id">
+                     <input type="password" name="opass" id="orgpass" placeholder="Enter password">
+                     <input type="button" id="osubmit-btn" value="login">
+                </form>
+                </oform>
+            </div>
+        </div>
+    </reg-sec>
+    <script>
+        const userbtn= document.getElementById("user-btn")
+        const orgbtn=document.getElementById("organiser-btn")
+        const form1=document.getElementById("uform")
+        const form2=document.getElementById("oform")
+
+        userbtn.addEventListener("click",()=>{
+            form1.classList.remove("hidden")
+            form2.classList.add("hidden")
+        })
+        orgbtn.addEventListener("click",()=>{
+            form1.classList.add("hidden")
+            form2.classList.remove("hidden")
+        })
+    </script>
+</body>
+</html>
