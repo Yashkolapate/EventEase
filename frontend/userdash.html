@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/organiser.css">
+</head>
+
+<body>
+    <div class="greet-bar">
+        <div style="height:100%;width:30%;margin-left: 10px;background-image: url(assets/EventEase\ Calendar\ Star\ Logo.png);background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;"></div>
+         <select  style="height: 30px;width: 60px;color: black;background-color: white;border-radius: 5px;margin-right:80px;cursor: pointer;" name="category" id="ucategory">
+            <option value="all">all</option>
+            <option value="sport">sport</option>
+            <option value="music">music</option>
+            <option value="cinema">cinema</option>
+            <option value="My bookings">My bookings</option>
+         </select>
+    </div>
+    <hr style="width: 100%;background-color: blue; height: 2px;">
+    <div class="event-cards">
+        
+    </div>
+   
+    <script>
+        const value="annual sport meet "
+       const card = `
+        <div class="card">
+            <p style="font-weight: 900;">${value} </p>
+            <p>Normal Ticket price: 200rs</p>
+            <p>Vip Ticket price: 500rs</p>
+            <select  style="height: 30px;width:fit-content;margin-left :70px;color: black;background-color: white;border-radius: 5px;margin-right:80px;cursor: pointer;" name="category" id="ucategory">
+            <option value="all">Ticket category</option>
+            <option value="Normal">Normal</option>
+            <option value="VIP">VIP</option>
+         </select>
+            <input style="height :30px;width :fit-content;padding:5px;margin-top:10px" type="number" min="1" name="tickets" id="Notickets" placeholder="Number of tickets">
+            <button class="view-btn" style="background-color:red;margin-top:10px;
+            cursor:pointer">Book Ticket</button>
+        </div>
+    `;
+        const ecard = document.querySelector(".event-cards")
+        
+        setTimeout(()=>{
+            ecard.insertAdjacentHTML("beforeend",card);
+        },1000)
+        
+    </script>
+</body>
+
+</html>

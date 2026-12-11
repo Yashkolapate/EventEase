@@ -36,8 +36,8 @@ body {
 }
 .card{
     margin: 20px;
-    height: 220px;
-    width:250px;
+    height: 270px;
+    width:300px;
     background-color: aliceblue;
     display: flex;
     align-items: center;

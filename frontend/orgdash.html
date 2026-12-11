@@ -10,12 +10,14 @@
 
 <body>
     <div class="greet-bar">
-        <h1 style="height:80%;width:30%;margin-left: 10px;">Welcome back to EventEase</h1>
+        <div style="height:100%;width:30%;margin-left: 10px;background-image: url(assets/EventEase\ Calendar\ Star\ Logo.png);background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;"></div>
         <button id="create-btn" class="create-event"
             style="height: 30px;width: 60px;color: white;background-color: blue;border: none;border-radius: 5px;margin-right:80px;cursor: pointer;">create
             +</button>
     </div>
-    <hr style="width: 100%;">
+    <hr style="width: 100%;background-color: blue;height: 2px;">
     <div class="event-cards">
         
     </div>
@@ -46,7 +48,7 @@
             <p>Total seats: 200</p>
             <p>Booked seats: 120</p>
             <p>Payment: 1200rs</p>
-            <button class="view-btn">View details</button>
+            <button class="view-btn" style="background-color:green">View Details</button>
         </div>
     `;
         const ecard = document.querySelector(".event-cards")
@@ -64,7 +66,7 @@
         })
         setTimeout(()=>{
             ecard.insertAdjacentHTML("beforeend",card);
-        },3000)
+        },1000)
     </script>
 </body>
 
