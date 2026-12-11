@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/organiser.css">
+</head>
+
+<body>
+    <div class="greet-bar">
+        <h1 style="height:80%;width:30%;margin-left: 10px;">Welcome back to EventEase</h1>
+        <button id="create-btn" class="create-event"
+            style="height: 30px;width: 60px;color: white;background-color: blue;border: none;border-radius: 5px;margin-right:80px;cursor: pointer;">create
+            +</button>
+    </div>
+    <hr style="width: 100%;">
+    <div class="event-cards">
+        
+    </div>
+    <div class="orgform hidden">
+        <form>
+            <input type="text" name="ename" id="event-name" placeholder="Enter Event Name">
+            <input type="number" min="0" name="seats" id="seats" placeholder="Total seats">
+            <input type="number" min="0" name="vip" id="vip" placeholder="No of VIP seats">
+            <input type="number" min="0" name="Vprice" id="Vprice" placeholder="ticket price for Vip tickets">
+            <input type="number" min="0" name="Oprice" id="Oprice" placeholder="price for Normal tickets">
+            <input type="text" name="eaddress" id="eaddress" placeholder="address of event">
+
+            <select id="role" name="role" style="height: 40px; width: 80%;margin-top: 10px;">
+                <option value="">Select a event category</option>
+                <option value="sport">sport</option>
+                <option value="music">music</option>
+                <option value="cinema">cinema</option>
+            </select>
+            <input type="button" id="sub-btn" value="submit">
+            <input type="button" id="can-btn" value="cancel">
+        </form>
+    </div>
+    <script>
+        const value="annual sport meet "
+        const card = `
+        <div class="card">
+            <p style="font-weight: 900;">${value} </p>
+            <p>Total seats: 200</p>
+            <p>Booked seats: 120</p>
+            <p>Payment: 1200rs</p>
+            <button class="view-btn">View details</button>
+        </div>
+    `;
+        const ecard = document.querySelector(".event-cards")
+        const btn1 = document.getElementById("create-btn")
+        const form = document.querySelector(".orgform")
+        const btn2 = document.getElementById("can-btn")
+        btn1.addEventListener("click", () => {
+            form.classList.remove("hidden")
+            ecard.classList.add("hidden")
+
+        })
+        btn2.addEventListener("click", () => {
+            form.classList.add("hidden")
+            ecard.classList.remove("hidden")
+        })
+        setTimeout(()=>{
+            ecard.insertAdjacentHTML("beforeend",card);
+        },3000)
+    </script>
+</body>
+
+</html>

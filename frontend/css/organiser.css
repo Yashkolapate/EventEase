@@ -1,0 +1,105 @@
+* {
+    height: 0;
+    width: 0;
+    padding: 0;
+    margin: 0;
+}
+
+html {
+    height: 100vh;
+    width: 100vw;
+   
+}
+
+body {
+    height: 100vh;
+    width: 100vw;
+    overflow-x: hidden;
+}
+
+
+
+.greet-bar{
+    height: 100px;
+    width: 100%;
+    display: flex;
+    justify-content:space-between ;
+    align-items: center;
+}
+
+.event-cards{
+     min-height: 500px;
+     width: 100%;
+     display: flex;
+     flex-wrap: wrap;
+     gap: 20px;
+}
+.card{
+    margin: 20px;
+    height: 220px;
+    width:250px;
+    background-color: aliceblue;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+.card p{
+    height: 30px;
+    font-size: 15px;
+    width: fit-content;
+    margin-top: 10px;
+
+}
+.view-btn{
+    height: 40px;
+    width:100px ;
+    background-color: rgb(4, 153, 4);
+    border:none;
+    color: white;
+    font-weight:900;
+    border-radius: 5px;
+}
+
+.orgform{
+    min-height: 400px;
+    width: 50%;
+    margin-left: 25%;
+    margin-right: 25%;
+    display: flex;
+    justify-content: center;
+}
+.orgform form{
+    height:100%;
+    width: 80%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.orgform form input{
+    height: 40px;
+    width: 80%;
+    margin-top: 10px;
+    padding: 10px;
+}
+#sub-btn{
+    width: 60px;
+    border: none;
+    border-radius: 5px;
+    background-color: blue;
+    color: white;
+    font-weight: 700 ;
+    cursor: pointer;
+}
+#can-btn{
+    width: 60px;
+    border: none;
+    border-radius: 5px;
+    background-color: rgb(2, 181, 2);
+    color: white;
+    font-weight: 700 ;
+    cursor: pointer;
+}
+
+.hidden{
+    display: none;
+}
