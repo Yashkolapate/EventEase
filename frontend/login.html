@@ -59,7 +59,28 @@
                     email:useremail,
                     password:userpass
                 })
-                localStorage.setItem("token",response.data.message)
+                localStorage.setItem("usertoken",response.data.message)
+            }
+            catch(err){
+                if(err.response){
+                    alert("Invalid credentials")
+                }
+                else{ 
+                 alert("server error")
+                }
+            }
+        })
+
+        const orgsub = document.getElementById("osubmit-btn")
+        orgsub.addEventListener("click", async() => {
+            try {
+                const orgemail = document.getElementById("orgmail").value;
+                const orgpass = document.getElementById("orgpass").value;
+                const response= await axios.post("http://localhost:3000/orglogin",{
+                    email:orgemail,
+                    password:orgpass
+                })
+                localStorage.setItem("orgtoken",response.data.message)
             }
             catch(err){
                 if(err.response){

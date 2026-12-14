@@ -72,6 +72,27 @@ const Oregisterauth=async(req,res,next)=>{
  }
 
 }
+const orglogin=async(req,res,next)=>{
+    try{
+    const {email,password}=req.body;
+    const organiser = await organiserModel.findOne({
+        email,
+        password,
+    })
+   if(!organiser){
+           return res.status(401).json({
+            message :"invalid credentials!"
+           })
+   }
+   req.organiser=organiser._id
+   next();
+}
+  catch(err){
+     return res.status(501).json({
+            message :"server error"
+           })
+  }
+}
 
 
-export {registerauth,loginauth,Oregisterauth};
+export {registerauth,loginauth,Oregisterauth,orglogin};

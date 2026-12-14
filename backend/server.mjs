@@ -2,7 +2,7 @@ import express from 'express'
 import path from 'path'
 import jwt from 'jsonwebtoken'
 import dotenv from 'dotenv'
-import {registerauth,loginauth,Oregisterauth} from './auth/Middleware.mjs'
+import {registerauth,loginauth,Oregisterauth,orglogin} from './auth/Middleware.mjs'
 import { fileURLToPath } from 'url'
 import UserModel from "./Models/users.mjs"
 import mongoose from 'mongoose'
@@ -82,6 +82,16 @@ app.post('/login',loginauth,async(req,res)=>{
         message:token
      })
 
+})
+
+app.post('/orglogin',orglogin,(req,res)=>{
+    const organiser= req.organiser
+    const token=jwt.sign({
+        organiser
+    },JWT_SECRET)
+    res.status(200).json({
+        message:token
+    })
 })
 
 app.listen(3000,()=>{
