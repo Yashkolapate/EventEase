@@ -1,6 +1,7 @@
 import UserModel from "../Models/users.mjs";
 import organiserModel from "../Models/organiser.mjs";
 import path from 'path'
+import {z} from 'zod'
 import { fileURLToPath } from 'url'
 
 const __filename = fileURLToPath(import.meta.url)
@@ -11,6 +12,14 @@ const __dirname = path.dirname(__filename)
 const registerauth=async(req,res,next)=>{
     try{
     const {email} = req.body;
+    const emailSchema=z.string.email();
+    const valid_email=emailSchema.safeParse(email)
+    
+    if(!valid_email.success){
+         return res.status(404).json({
+            message:"Invalid email"
+         })
+    }
     const user= await UserModel.findOne({email})
     if(user){
         return res.json({
@@ -57,6 +66,13 @@ const loginauth=async(req,res,next)=>{
 const Oregisterauth=async(req,res,next)=>{
     try{
     const {email}= req.body;
+    const emailSchema=z.string.email();
+    const valid_email=emailSchema.safeParse(email);
+    if(!valid_email.success){
+        return res.status(400).json({
+            message:"invalid email"
+        })
+    }
     const organiser=await organiserModel.findOne({email})
     if(organiser){
          return res.json({
