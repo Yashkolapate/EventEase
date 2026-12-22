@@ -2,11 +2,12 @@ import express from 'express'
 import path from 'path'
 import jwt from 'jsonwebtoken'
 import dotenv from 'dotenv'
-import {registerauth,loginauth,Oregisterauth,orglogin} from './auth/Middleware.mjs'
+import {registerauth,loginauth,Oregisterauth,orglogin,NormalAuth} from './auth/Middleware.mjs'
 import { fileURLToPath } from 'url'
 import UserModel from "./Models/users.mjs"
 import mongoose from 'mongoose'
 import organiserModel from './Models/organiser.mjs'
+import CardModel from './Models/EventCard.mjs'
 
 const app =express()
 
@@ -25,14 +26,6 @@ app.use(express.json())
 app.use(express.static(path.join(__dirname,"../frontend")))
 
 
-
-app.get('/',(req,res)=>{
-     res.sendFile(path.join(__dirname,"../frontend/index.html"))
-})
-
-app.get('/register',(req,res)=>{
-    res.status(200).sendFile(path.join(__dirname,"../frontend/registration.html"))
-})
 
 app.post('/register',registerauth,async(req,res)=>{
     try{
@@ -70,9 +63,7 @@ app.post('/orgregister',Oregisterauth,async(req,res)=>{
     }
 })
 
-app.get('/login',(req,res)=>{
-     res.status(200).sendFile(path.join(__dirname,"../frontend/login.html"))
-})
+
 app.post('/login',loginauth,async(req,res)=>{
       const user = req.user
       const token= jwt.sign({
@@ -94,6 +85,60 @@ app.post('/orglogin',orglogin,(req,res)=>{
     })
 })
 
+app.get('/db/sport',NormalAuth,async(req,res)=>{
+        try{
+             const sportcards= await CardModel.find({"category":"sport"})
+             return res.status(200).json(sportcards)
+        }
+        catch(err){
+             return res.status(500).json({
+                message:"server error"
+             })
+        }
+
+})
+app.get('/db/music',NormalAuth,async(req,res)=>{
+        try{
+             const musiccards= await CardModel.find({"category":"music"})
+             return res.status(200).json(musiccards)
+        }
+        catch(err){
+             return res.status(500).json({
+                message:"server error"
+             })
+        }
+
+})
+app.get('/db/cinema',NormalAuth,async(req,res)=>{
+        try{
+             const cinemacards= await CardModel.find({"category":"cinema"})
+             return res.status(200).json(cinemacards)
+        }
+        catch(err){
+             return res.status(500).json({
+                message:"server error"
+             })
+        }
+
+})
+
+app.post('/userDash',NormalAuth,(req,res)=>{
+       res.status(200).json({
+        message : "welcome to dashbord"
+       })
+})
+
+app.get('/all',NormalAuth,async(req,res)=>{
+    try{
+        const allcards=await CardModel.find({})
+        return res.status(200).json(allcards)
+    }
+    catch(err){
+            return res.status(500).json({
+                message:"server error"
+             })
+    }
+})
 app.listen(3000,()=>{
     console.log("app is running on http://localhost:3000")
 });
