@@ -1,7 +1,25 @@
 import { useState } from "react"
-
+import api from "../services/api.mjs"
 function login(){
     const [user,toggleuser]=useState(true)
+    const [email,setemail]=useState('')
+    const [pass,setpasss] =useState('')
+
+     async function formhandler(e) {
+            e.preventDefault()
+            try{
+            const endpoint= user ?"/login":"/orglogin"
+            const response = await api.post(endpoint,{
+                email,
+                password:pass
+            })
+            localStorage.setItem(user ? "usertoken":"orgtoken",response.data.message)
+            window.location.href=user ?"/userDash":"/orgDash"
+            }
+            catch(err){
+                  alert(err.response.data.message)
+            }
+        }
     return(
         <>
         <h1>login form</h1>
@@ -10,32 +28,15 @@ function login(){
             <button onClick={()=>toggleuser(false)} style={{margin:"10px",backgroundColor:"purple",border:"none",borderRadius:"2px",cursor:"pointer"}}>organiser</button>
         </div>
 
-       <div>
-           {user ?<Userreg/> : <Orgreg/>}
-       </div>
+       <form onSubmit={formhandler}>
+           <input type="email" value={email} onChange={(e)=>setemail(e.target.value)} placeholder="Enter email "  />
+         <br/>
+         <input type="password" value={pass} onChange={(e)=>setpasss(e.target.value)} placeholder="Enter password " />
+         <br/>
+         <button style={{margin:"10px",backgroundColor:"purple",border:"none",borderRadius:"2px",cursor:"pointer"}}>login as {user ?"user":"organiser"}</button>  
+       </form>
         </>
     )
 }
-function Userreg(){
-      return(
-         <>
-         <input type="email" placeholder="Enter user email "  />
-         <br/>
-         <input type="password" placeholder="Enter user password " />
-         <br/>
-         <button style={{margin:"10px",backgroundColor:"purple",border:"none",borderRadius:"2px",cursor:"pointer"}}>login</button>  
-         </>
-      )
-}
-function Orgreg(){
-      return(
-         <>
-         <input type="email" placeholder="Enter organiser email "  />
-         <br/>
-         <input type="password" placeholder="Enter organiser password " />
-         <br/>
-         <button style={{margin:"10px",backgroundColor:"purple",border:"none",borderRadius:"2px",cursor:"pointer"}}>login</button>  
-         </>
-      )
-}
+
 export default login
